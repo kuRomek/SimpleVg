@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.Audio;
@@ -12,7 +13,8 @@ namespace kuRomek.SimpleVG
         [SerializeField] private AudioSource _musicAudioSource;
 
         private static AudioPlayer _instance;
-        private AudioMixerGroup _audioMixer;
+        private AudioMixer _audioMixer;
+        private Dictionary<AudioTrack, AudioMixerGroup> _audioMixerGroups = new();
 
         protected override void Install()
         {
@@ -26,14 +28,19 @@ namespace kuRomek.SimpleVG
 
             _instance.gameObject.name = nameof(AudioPlayer);
 
-            _audioMixer = Resources.Load<AudioMixerGroup>(AudioResourcesPath + "/AudioMixer");
-            _soundAudioSourcePool.Initialize(_audioMixer);
-            _musicAudioSource.outputAudioMixerGroup = _audioMixer;
+            _audioMixer = Resources.Load<AudioMixer>(AudioResourcesPath + "/AudioMixer");
+
+            foreach (var group in _audioMixer.FindMatchingGroups(""))
+                if (System.Enum.TryParse(group.name, out AudioTrack audioTrack))
+                    _audioMixerGroups[audioTrack] = group;
+
+            _soundAudioSourcePool.Initialize(_audioMixerGroups[AudioTrack.Sounds]);
+            _musicAudioSource.outputAudioMixerGroup = _audioMixerGroups[AudioTrack.Music];
         }
 
-        public static void SetVolume(string fieldName, float linearVolume)
+        public static void SetVolume(AudioTrack audioTrack, float linearVolume)
         {
-            _instance.SetVolumeInternal(fieldName, Mathf.Clamp01(linearVolume));
+            _instance.SetVolumeInternal(audioTrack, Mathf.Clamp01(linearVolume));
         }
 
         public static void PlaySoundEffect(SoundUnit soundEffect, Vector3 position)
@@ -46,9 +53,9 @@ namespace kuRomek.SimpleVG
             _instance.PlayMusicInternal(musicUnit);
         }
 
-        private void SetVolumeInternal(string fieldName, float volume)
+        private void SetVolumeInternal(AudioTrack audioTrack, float volume)
         {
-            _audioMixer.audioMixer.SetFloat(fieldName, Mathf.Log10(volume) * 20f);
+            _audioMixer.SetFloat(audioTrack.ToString(), volume == 0f ? -80f : Mathf.Log10(volume) * 20f);
         }
 
         private async UniTaskVoid PlaySoundEffectInternal(SoundUnit soundEffect, Vector3 position)
@@ -72,5 +79,6 @@ namespace kuRomek.SimpleVG
             _musicAudioSource.clip = musicUnit.Clip;
             _musicAudioSource.Play();
         }
+
     }
 }
