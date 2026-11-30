@@ -1,20 +1,18 @@
-using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace kuRomek.SimpleVG
 {
     public class AudioPlayer : Installer
     {
-        private const string SoundsPath = "Sounds";
+        private const string AudioResourcesPath = "Audio";
 
         [SerializeField] private AudioSourcePool _soundAudioSourcePool;
-        [SerializeField] private AudioSourcePool _musicAudioSourcePool;
+        [SerializeField] private AudioSource _musicAudioSource;
 
         private static AudioPlayer _instance;
-
-        private Dictionary<Keys.Audio.Sound, AudioClip> _sounds = new();
-        private Dictionary<Keys.Audio.Sound, AudioClip> _music = new();
+        private AudioMixerGroup _audioMixer;
 
         protected override void Install()
         {
@@ -27,11 +25,30 @@ namespace kuRomek.SimpleVG
             _instance = this;
 
             _instance.gameObject.name = nameof(AudioPlayer);
+
+            _audioMixer = Resources.Load<AudioMixerGroup>(AudioResourcesPath + "/AudioMixer");
+            _soundAudioSourcePool.InitializeAudioMixer(_audioMixer);
+            _musicAudioSource.outputAudioMixerGroup = _audioMixer;
+        }
+
+        public static void SetVolume(string fieldName, float linearVolume)
+        {
+            _instance.SetVolumeInternal(fieldName, Mathf.Clamp01(linearVolume));
         }
 
         public static void PlaySoundEffect(SoundEffect soundEffect)
         {
             _instance.PlaySoundEffectInternal(soundEffect).Forget();
+        }
+
+        public static void PlayMusic(MusicUnit musicUnit)
+        {
+            _instance.PlayMusicInternal(musicUnit);
+        }
+
+        private void SetVolumeInternal(string fieldName, float volume)
+        {
+            _audioMixer.audioMixer.SetFloat(fieldName, Mathf.Log10(volume) * 20f);
         }
 
         private async UniTaskVoid PlaySoundEffectInternal(SoundEffect soundEffect)
@@ -41,7 +58,7 @@ namespace kuRomek.SimpleVG
             audioSource.transform.position = soundEffect.Position;
             audioSource.spatialBlend = 1f;
             audioSource.minDistance = 4f;
-            audioSource.PlayOneShot(GetClip(soundEffect.SoundKey));
+            audioSource.PlayOneShot(soundEffect.SoundClip);
 
             await UniTask.WaitWhile(() => audioSource != null && audioSource.isPlaying);
 
@@ -49,15 +66,11 @@ namespace kuRomek.SimpleVG
                 _soundAudioSourcePool.Release(audioSource);
         }
 
-        private AudioClip GetClip(Keys.Audio.Sound key)
+        private void PlayMusicInternal(MusicUnit musicUnit)
         {
-            if (_sounds.TryGetValue(key, out AudioClip clip) == false)
-            {
-                clip = Resources.Load<AudioClip>($"{SoundsPath}/{key}");
-                _sounds[key] = clip;
-            }
-
-            return clip;
+            _musicAudioSource.Stop();
+            _musicAudioSource.clip = musicUnit.Clip;
+            _musicAudioSource.Play();
         }
     }
 }

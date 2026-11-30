@@ -7,8 +7,8 @@ namespace kuRomek.SimpleVG
     public class AudioSourcePool : MonoBehaviour
     {
         [SerializeField] private int _initialSourcesCount = 16;
-        [SerializeField] private AudioMixerGroup _audioMixerGroup;
 
+        private AudioMixerGroup _audioMixerGroup;
         private List<AudioSource> _availableSources;
 
         private void Awake()
@@ -17,6 +17,11 @@ namespace kuRomek.SimpleVG
 
             for (int i = 0; i < _initialSourcesCount; i++)
                 _availableSources.Add(CreateAudioSource());
+        }
+
+        public void InitializeAudioMixer(AudioMixerGroup audioMixer)
+        {
+            _audioMixerGroup = audioMixer;
         }
 
         public AudioSource Get()
