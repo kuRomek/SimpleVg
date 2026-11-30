@@ -27,7 +27,7 @@ namespace kuRomek.SimpleVG
             _instance.gameObject.name = nameof(AudioPlayer);
 
             _audioMixer = Resources.Load<AudioMixerGroup>(AudioResourcesPath + "/AudioMixer");
-            _soundAudioSourcePool.InitializeAudioMixer(_audioMixer);
+            _soundAudioSourcePool.Initialize(_audioMixer);
             _musicAudioSource.outputAudioMixerGroup = _audioMixer;
         }
 
