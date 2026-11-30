@@ -1,10 +1,10 @@
 {
   "name": "com.kuromek.simplevg",
   "displayName": "SimpleVg",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "unity": "6000.3",
   "unityRelease": "8f1",
-  "description": "Replace this with your own description of the package. \n\nFor best results, use this text to summarize: \n\u25aa What the package does \n\u25aa How it can benefit the user \n\nNote: Special formatting characters are supported, including line breaks ('\\n') and bullets ('\\u25AA').",
+  "description": "This is a simple plugin implementing basic simple elements,\nsuch as DI, reactive values, installer singletons for different services\n(configs, input, audio management etc.)\nIt also includes basic structure elements for Model View Presenter architectural pattern.",
   "author": {
     "name": "kuRomek",
     "url": "http://www.github.com/kuRomek",
@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "com.cysharp.unitask": "2.5.10",
-    "com.unity.inputsystem": "1.18.0"
+    "com.unity.inputsystem": "1.18.0",
+    "com.unity.render-pipelines.universal": "17.3.0"
   }
 }

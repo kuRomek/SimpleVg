@@ -4,6 +4,7 @@ namespace kuRomek.SimpleVG
 {
     public static class Keys
     {
+        //! Deprecated
         public struct Audio
         {
             public enum Music

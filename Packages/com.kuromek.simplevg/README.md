@@ -1,1 +1,1 @@
-Use this file to describe your package's features.
+This is a simple plugin implementing basic simple elements, such as DI, reactive values, installer singletons for different services (configs, input, audio management etc.) It also includes basic structure elements for Model View Presenter architectural pattern.

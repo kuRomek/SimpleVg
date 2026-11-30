@@ -13,7 +13,8 @@
       "source": "embedded",
       "dependencies": {
         "com.cysharp.unitask": "2.5.10",
-        "com.unity.inputsystem": "1.18.0"
+        "com.unity.inputsystem": "1.18.0",
+        "com.unity.render-pipelines.universal": "17.3.0"
       }
     },
     "com.unity.ai.navigation": {

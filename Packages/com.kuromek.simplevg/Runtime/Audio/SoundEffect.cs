@@ -1,10 +1,12 @@
+using System;
 using UnityEngine;
 
 namespace kuRomek.SimpleVG
 {
+    [Serializable]
     public struct SoundEffect
     {
-        public Keys.Audio.Sound SoundKey;
+        public AudioClip SoundClip;
         public Vector2 PitchRange;
         public Vector3 Position;
     }
