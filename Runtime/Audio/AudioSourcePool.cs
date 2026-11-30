@@ -11,17 +11,14 @@ namespace kuRomek.SimpleVG
         private AudioMixerGroup _audioMixerGroup;
         private List<AudioSource> _availableSources;
 
-        private void Awake()
+        public void Initialize(AudioMixerGroup audioMixer)
         {
+            _audioMixerGroup = audioMixer;
+
             _availableSources = new List<AudioSource>(_initialSourcesCount * 2);
 
             for (int i = 0; i < _initialSourcesCount; i++)
                 _availableSources.Add(CreateAudioSource());
-        }
-
-        public void InitializeAudioMixer(AudioMixerGroup audioMixer)
-        {
-            _audioMixerGroup = audioMixer;
         }
 
         public AudioSource Get()
