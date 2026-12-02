@@ -5,6 +5,7 @@ namespace kuRomek.SimpleVG
     public class View : MonoBehaviour
     {
         protected Presenter Presenter { get; private set; }
+        protected Model Model { get; private set; }
 
         private void Update()
         {
@@ -30,8 +31,9 @@ namespace kuRomek.SimpleVG
             OnFixedUpdate();
         }
 
-        public void AttachPresenter(Presenter presenter)
+        public void Initialize(Model model, Presenter presenter)
         {
+            Model = model;
             Presenter = presenter;
         }
 
